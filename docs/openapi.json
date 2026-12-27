@@ -1,0 +1,695 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "SaaS Subscription Billing & Tax API",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/tax/quote": {
+   "post": {
+    "summary": "Quote",
+    "operationId": "quote_api_tax_quote_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QuoteIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/customers": {
+   "post": {
+    "summary": "Create Customer",
+    "operationId": "create_customer_api_customers_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/customers/{cid}": {
+   "put": {
+    "summary": "Update Customer",
+    "operationId": "update_customer_api_customers__cid__put",
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Cid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "Read Customer",
+    "operationId": "read_customer_api_customers__cid__get",
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Cid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/customers/{cid}/subscription": {
+   "post": {
+    "summary": "Change",
+    "operationId": "change_api_customers__cid__subscription_post",
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Cid"
+      }
+     },
+     {
+      "name": "idempotency-key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Cancel",
+    "operationId": "cancel_api_customers__cid__subscription_delete",
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Cid"
+      }
+     },
+     {
+      "name": "immediately",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Immediately"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/invoices/{iid}/pay": {
+   "post": {
+    "summary": "Pay",
+    "operationId": "pay_api_invoices__iid__pay_post",
+    "parameters": [
+     {
+      "name": "iid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Iid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/invoices/{iid}/simulate": {
+   "post": {
+    "summary": "Sim",
+    "operationId": "sim_api_invoices__iid__simulate_post",
+    "parameters": [
+     {
+      "name": "iid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Iid"
+      }
+     },
+     {
+      "name": "success",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": true,
+       "title": "Success"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/invoices/{iid}/pdf": {
+   "get": {
+    "summary": "Pdf",
+    "operationId": "pdf_api_invoices__iid__pdf_get",
+    "parameters": [
+     {
+      "name": "iid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Iid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/webhooks/stripe": {
+   "post": {
+    "summary": "Webhook",
+    "operationId": "webhook_api_webhooks_stripe_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/customers/{cid}/verification": {
+   "put": {
+    "summary": "Verify",
+    "operationId": "verify_api_admin_customers__cid__verification_put",
+    "security": [
+     {
+      "HTTPBasic": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Cid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VerifyIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/run-renewals": {
+   "post": {
+    "summary": "Renewals",
+    "operationId": "renewals_api_admin_run_renewals_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBasic": []
+     }
+    ]
+   }
+  },
+  "/api/admin/dashboard": {
+   "get": {
+    "summary": "Dashboard",
+    "operationId": "dashboard_api_admin_dashboard_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBasic": []
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "CustomerIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "type": {
+      "type": "string",
+      "title": "Type",
+      "default": "individual"
+     },
+     "line1": {
+      "type": "string",
+      "title": "Line1"
+     },
+     "city": {
+      "type": "string",
+      "title": "City"
+     },
+     "postal_code": {
+      "type": "string",
+      "title": "Postal Code"
+     },
+     "country": {
+      "type": "string",
+      "title": "Country"
+     },
+     "state": {
+      "type": "string",
+      "title": "State",
+      "default": ""
+     },
+     "tax_id": {
+      "type": "string",
+      "title": "Tax Id",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "email",
+     "line1",
+     "city",
+     "postal_code",
+     "country"
+    ],
+    "title": "CustomerIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "PlanIn": {
+    "properties": {
+     "plan": {
+      "type": "string",
+      "title": "Plan"
+     },
+     "interval": {
+      "type": "string",
+      "title": "Interval",
+      "default": "monthly"
+     }
+    },
+    "type": "object",
+    "required": [
+     "plan"
+    ],
+    "title": "PlanIn"
+   },
+   "QuoteIn": {
+    "properties": {
+     "amount": {
+      "type": "integer",
+      "title": "Amount"
+     },
+     "country": {
+      "type": "string",
+      "title": "Country"
+     },
+     "state": {
+      "type": "string",
+      "title": "State",
+      "default": ""
+     },
+     "business": {
+      "type": "boolean",
+      "title": "Business",
+      "default": false
+     },
+     "tax_id_verified": {
+      "type": "boolean",
+      "title": "Tax Id Verified",
+      "default": false
+     },
+     "exempt": {
+      "type": "boolean",
+      "title": "Exempt",
+      "default": false
+     },
+     "inclusive": {
+      "type": "boolean",
+      "title": "Inclusive",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "amount",
+     "country"
+    ],
+    "title": "QuoteIn"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "VerifyIn": {
+    "properties": {
+     "tax_id_verified": {
+      "type": "boolean",
+      "title": "Tax Id Verified",
+      "default": false
+     },
+     "exemption_ref": {
+      "type": "string",
+      "title": "Exemption Ref",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "title": "VerifyIn"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBasic": {
+    "type": "http",
+    "scheme": "basic"
+   }
+  }
+ }
+}

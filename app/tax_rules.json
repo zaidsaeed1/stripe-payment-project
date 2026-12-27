@@ -1,0 +1,128 @@
+{
+ "IE": {
+  "name": "Ireland",
+  "tax": "VAT",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "23"
+   }
+  ],
+  "tax_id": "IE\\d{7}[A-W][A-I]?",
+  "reverse_charge": true
+ },
+ "DE": {
+  "name": "Germany",
+  "tax": "VAT",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "19"
+   }
+  ],
+  "tax_id": "DE\\d{9}",
+  "reverse_charge": true
+ },
+ "FR": {
+  "name": "France",
+  "tax": "VAT",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "20"
+   }
+  ],
+  "tax_id": "FR[0-9A-Z]{2}\\d{9}",
+  "reverse_charge": true
+ },
+ "GB": {
+  "name": "United Kingdom",
+  "tax": "VAT",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "20"
+   }
+  ],
+  "tax_id": "GB\\d{9}",
+  "reverse_charge": true
+ },
+ "AE": {
+  "name": "United Arab Emirates",
+  "tax": "VAT",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "5"
+   }
+  ],
+  "tax_id": "\\d{15}",
+  "reverse_charge": true
+ },
+ "AU": {
+  "name": "Australia",
+  "tax": "GST",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "10"
+   }
+  ],
+  "tax_id": "\\d{11}",
+  "reverse_charge": true
+ },
+ "IN": {
+  "name": "India",
+  "tax": "GST",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "18"
+   }
+  ],
+  "tax_id": "\\d{2}[A-Z]{5}\\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]",
+  "reverse_charge": true,
+  "intra_state": [
+   "CGST",
+   "SGST"
+  ],
+  "interstate": "IGST"
+ },
+ "US-NY": {
+  "name": "New York (state rate)",
+  "tax": "Sales tax",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "4"
+   }
+  ],
+  "tax_id": null,
+  "reverse_charge": false
+ },
+ "US-TX": {
+  "name": "Texas (state rate)",
+  "tax": "Sales tax",
+  "rates": [
+   {
+    "from": "2025-07-01",
+    "rate": "6.25"
+   }
+  ],
+  "tax_id": null,
+  "reverse_charge": false,
+  "taxable_fraction": "0.8"
+ },
+ "US-CA": {
+  "name": "California (state rate)",
+  "tax": "Sales tax",
+  "rates": [
+   {
+    "from": "2027-01-01",
+    "rate": "7.25"
+   }
+  ],
+  "tax_id": null,
+  "reverse_charge": false
+ }
+}

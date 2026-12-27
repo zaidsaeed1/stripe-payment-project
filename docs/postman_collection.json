@@ -1,0 +1,210 @@
+{
+ "info": {
+  "name": "SaaS Billing",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8000"
+  },
+  {
+   "key": "cid",
+   "value": "1"
+  },
+  {
+   "key": "iid",
+   "value": "1"
+  }
+ ],
+ "item": [
+  {
+   "name": "POST /api/tax/quote",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/tax/quote",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"amount\": 1000,\n \"country\": \"US\",\n \"state\": \"TX\"\n}"
+    }
+   }
+  },
+  {
+   "name": "POST /api/customers",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/customers",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"name\": \"Acme GmbH\",\n \"email\": \"billing@acme.example\",\n \"type\": \"business\",\n \"line1\": \"1 Main St\",\n \"city\": \"Berlin\",\n \"postal_code\": \"10115\",\n \"country\": \"DE\",\n \"state\": \"\",\n \"tax_id\": \"DE123456789\"\n}"
+    }
+   }
+  },
+  {
+   "name": "PUT /api/customers/{cid}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/customers/{{cid}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"name\": \"Acme GmbH\",\n \"email\": \"billing@acme.example\",\n \"type\": \"business\",\n \"line1\": \"1 Main St\",\n \"city\": \"Berlin\",\n \"postal_code\": \"10115\",\n \"country\": \"DE\",\n \"state\": \"\",\n \"tax_id\": \"DE123456789\"\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/customers/{cid}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/customers/{{cid}}",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/customers/{cid}/subscription",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/customers/{{cid}}/subscription",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"plan\": \"basic\",\n \"interval\": \"monthly\"\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /api/customers/{cid}/subscription",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/customers/{{cid}}/subscription",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/invoices/{iid}/pay",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/invoices/{{iid}}/pay",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/invoices/{iid}/simulate",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/invoices/{{iid}}/simulate",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/invoices/{iid}/pdf",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/invoices/{{iid}}/pdf",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/webhooks/stripe",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/webhooks/stripe",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/admin/customers/{cid}/verification",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/admin/customers/{{cid}}/verification",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"tax_id_verified\": true,\n \"exemption_ref\": \"\"\n}"
+    },
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "admin"
+      },
+      {
+       "key": "password",
+       "value": "admin123"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "POST /api/admin/run-renewals",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/admin/run-renewals",
+    "header": [],
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "admin"
+      },
+      {
+       "key": "password",
+       "value": "admin123"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "GET /api/admin/dashboard",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/admin/dashboard",
+    "header": [],
+    "auth": {
+     "type": "basic",
+     "basic": [
+      {
+       "key": "username",
+       "value": "admin"
+      },
+      {
+       "key": "password",
+       "value": "admin123"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

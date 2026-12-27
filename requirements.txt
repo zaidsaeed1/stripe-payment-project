@@ -1,0 +1,12 @@
+fastapi>=0.121
+uvicorn
+sqlalchemy>=2
+psycopg[binary]
+jinja2
+python-multipart
+python-dotenv
+stripe
+reportlab
+pytest
+httpx
+python-dateutil
